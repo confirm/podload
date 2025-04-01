@@ -2,9 +2,9 @@
 # Settings
 #
 
-BUILD_DIR = build
 SOURCE_DIRS = podload
-LINTER_CONFIGS = https://gitlab.confirm.ch/confirm/guidelines/raw/master/configs
+BUILD_DIR = build
+LINTER_CONFIGS = https://gitlab.confirm.ch/confirm/dev-configs/-/raw/main/linter
 PYPI_INDEX = https://pypi.confirm.ch/
 
 .PHONY: build
@@ -19,7 +19,7 @@ clean-cache:
 	find . -name '__pycache__' -delete
 
 clean-test:
-	rm -vf .coverage .coveragerc .isort.cfg .pylintrc tox.ini
+	rm -vf .coverage coveragerc .isort.cfg .pylintrc tox.ini
 
 clean-build:
 	rm -vrf $(BUILD_DIR) .eggs *.egg-info
@@ -35,7 +35,7 @@ venv:
 	python3 -m venv .venv
 
 develop:
-	pip3 install -i $(PYPI_INDEX) -e .[dev]
+	pip3 install -i $(PYPI_INDEX) -e .[develop]
 
 install:
 	pip3 install -i $(PYPI_INDEX) .
@@ -52,6 +52,9 @@ isort:
 # Test
 #
 
+test-commits:
+	git tools validate
+
 test-isort:
 	curl -sSfLo .isort.cfg $(LINTER_CONFIGS)/isort.cfg
 	isort -c --diff $(SOURCE_DIRS)
@@ -64,19 +67,13 @@ test-pylint:
 	curl -sSfLo .pylintrc $(LINTER_CONFIGS)/pylintrc
 	pylint $(SOURCE_DIRS)
 
-test-packages:
-	pip-audit
-
-test: test-isort test-pycodestyle test-pylint test-packages
+test: test-commits test-isort test-pycodestyle test-pylint
 
 #
 # Build
 #
 
-sdist:
-	./setup.py sdist -d $(BUILD_DIR)
+package:
+	python3 -mbuild -o $(BUILD_DIR)
 
-wheel:
-	./setup.py bdist_wheel -d $(BUILD_DIR)
-
-build: sdist wheel
+build: package

@@ -1,0 +1,78 @@
+[build-system]
+
+requires = [
+    'setuptools>=65',
+    'setuptools_scm[toml]',
+    'wheel',
+]
+
+build-backend = 'setuptools.build_meta'
+
+
+[project]
+
+name = 'podload'
+description = 'A rather simple podcast download tool.'
+readme = 'README.md'
+
+authors = [
+    { name = 'confirm IT solutions' }
+]
+
+license = { file = 'LICENSE' }
+
+classifiers = [
+    'Programming Language :: Python :: 3',
+    'License :: OSI Approved :: MIT License',
+    'Operating System :: OS Independent',
+]
+
+dynamic = [
+    'version',
+]
+
+requires-python = '>=3.10'
+
+dependencies = [
+    'feedparser',
+    'pytz',
+]
+
+
+[project.optional-dependencies]
+
+develop = [
+    'build',
+    'coverage',
+    'isort',
+    'pycodestyle',
+    'pylint',
+]
+
+
+[project.scripts]
+
+podload = 'podload:main'
+
+
+[project.urls]
+
+Homepage      = 'https://confirm.ch/'
+Documentation = 'https://git.confirm.ch/confirm/products/podload'
+Repository    = 'https://git.confirm.ch/confirm/products/podload'
+Issues        = 'https://git.confirm.ch/confirm/products/podload/-/issues'
+Changelog     = 'https://git.confirm.ch/confirm/products/podload/-/releases'
+
+
+[tool.setuptools.packages.find]
+
+include = [
+    'confirm.*',
+]
+
+exclude = [
+    'tests',
+    'tests.*',
+]
+
+[tool.setuptools_scm]
