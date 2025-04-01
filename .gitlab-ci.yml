@@ -1,4 +1,4 @@
 ---
 include:
-    - project: confirm/gitlab-ci
+    - project: confirm/infrastructure/ci
       file: python-package/.gitlab-ci.yml
